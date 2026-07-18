@@ -40,5 +40,10 @@
 	"N/A": "N/A",
 	"first configure the control node in settings": "first configure the control node in settings",
 	"Russian": "Russian",
-	"English": "English"
+	"English": "English",
+	"QR": "QR",
+	"Receive from phone": "Receive from phone",
+	"Scan QR with your phone": "Scan QR with your phone",
+	"Scan the QR code with your phone, then paste a share link on the opened page.": "Scan the QR code with your phone, then paste a share link on the opened page.",
+	"Error": "Error"
 }

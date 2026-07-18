@@ -380,3 +380,47 @@
 	background: @error;
 	border-color: @error;
 }
+
+// ---- QR Receiver ----
+
+.qrOverlay {
+	position: fixed;
+	top: 0; left: 0; right: 0; bottom: 0;
+	background: fade(#000, 70%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100;
+}
+
+.qrCard {
+	background: @surface;
+	border: 1px solid @divider;
+	padding: 36px 40px;
+	text-align: center;
+	max-width: 400px;
+}
+
+.qrTitle {
+	font-size: 22px;
+	font-weight: 500;
+	margin-bottom: 20px;
+}
+
+.qrCanvas {
+	display: block;
+	margin: 0 auto 16px;
+}
+
+.qrStatus {
+	font-size: 16px;
+	color: @text-muted;
+	margin-bottom: 12px;
+}
+
+.qrHint {
+	font-size: 14px;
+	color: @text-muted;
+	line-height: 1.5;
+	margin-bottom: 20px;
+}

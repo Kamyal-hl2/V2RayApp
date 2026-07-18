@@ -8,13 +8,15 @@ import BodyText from '@enact/sandstone/BodyText';
 import PropTypes from 'prop-types';
 
 import { parseConfigLink } from '../data/configLinkParser';
+import QrReceiver from '../components/QrReceiver';
 import css from '../App/App.module.less';
 
-const AddServerPanel = ({ onSave, onImportSubscription, onCancel, ...rest }) => {
+const AddServerPanel = ({ onSave, onImportSubscription, onCancel, controlHost, ...rest }) => {
 	const [link, setLink] = useState('');
 	const [error, setError] = useState('');
 	const [subUrl, setSubUrl] = useState('');
 	const [subStatus, setSubStatus] = useState('');
+	const [showQr, setShowQr] = useState(false);
 
 	const handleSave = () => {
 		const parsed = parseConfigLink(link);
@@ -34,6 +36,17 @@ const AddServerPanel = ({ onSave, onImportSubscription, onCancel, ...rest }) => 
 			setSubStatus(`${$L('Imported servers')}: ${count}`);
 		} catch (e) {
 			setSubStatus(`${$L('Import failed')}: ${e.message}`);
+		}
+	};
+
+	const handleQrLink = (rawLink) => {
+		setShowQr(false);
+		const parsed = parseConfigLink(rawLink);
+		if (parsed) {
+			onSave(parsed);
+		} else {
+			setLink(rawLink);
+			setError($L('Could not parse the link. Check vless:// / vmess:// / trojan:// format.'));
 		}
 	};
 
@@ -61,6 +74,9 @@ const AddServerPanel = ({ onSave, onImportSubscription, onCancel, ...rest }) => 
 
 				<div className={css.actionsRow}>
 					<Button onClick={handleSave}>{$L('Save')}</Button>
+					{controlHost ? (
+						<Button onClick={() => setShowQr(true)}>{$L('QR')}</Button>
+					) : null}
 					<Button onClick={onCancel} minWidth={false}>{$L('Cancel')}</Button>
 				</div>
 
@@ -82,11 +98,20 @@ const AddServerPanel = ({ onSave, onImportSubscription, onCancel, ...rest }) => 
 					{subStatus ? <div className={css.hint} style={{ marginTop: 10 }}>{subStatus}</div> : null}
 				</div>
 			</div>
+
+			{showQr && controlHost ? (
+				<QrReceiver
+					host={controlHost}
+					onLink={handleQrLink}
+					onCancel={() => setShowQr(false)}
+				/>
+			) : null}
 		</Panel>
 	);
 };
 
 AddServerPanel.propTypes = {
+	controlHost: PropTypes.string,
 	onCancel: PropTypes.func,
 	onImportSubscription: PropTypes.func,
 	onSave: PropTypes.func

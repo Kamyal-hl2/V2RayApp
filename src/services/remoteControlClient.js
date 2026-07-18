@@ -69,4 +69,27 @@ export function fetchSubscriptionLinks(host, token, subscriptionUrl) {
 	return request(host, token, `/subscription?url=${encodeURIComponent(subscriptionUrl)}`);
 }
 
-export default { getStatus, connect, disconnect, pingServer, fetchSubscriptionLinks };
+// QR-приём ссылок (публичные маршруты — без токена)
+async function publicRequest(host, path, options = {}) {
+	if (!host) throw new Error('control-host-not-set');
+	const url = host.replace(/\/$/, '') + path;
+	const res = await withTimeout(fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options }), DEFAULT_TIMEOUT_MS);
+	if (!res.ok) {
+		let body;
+		try { body = await res.json(); } catch (e) { /* ignore */ }
+		throw new Error((body && body.error) || `http-${res.status}`);
+	}
+	return res.json();
+}
+
+// POST /receive-link -> { token, url }
+export function createReceiveSession(host) {
+	return publicRequest(host, '/receive-link', { method: 'POST' });
+}
+
+// GET /receive-link/:token -> { link: string|null }
+export function pollReceiveLink(host, token) {
+	return publicRequest(host, `/receive-link/${token}`);
+}
+
+export default { getStatus, connect, disconnect, pingServer, fetchSubscriptionLinks, createReceiveSession, pollReceiveLink };

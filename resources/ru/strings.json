@@ -40,5 +40,10 @@
 	"N/A": "н/д",
 	"first configure the control node in settings": "сначала укажите узел управления в настройках",
 	"Russian": "Русский",
-	"English": "English"
+	"English": "English",
+	"QR": "QR",
+	"Receive from phone": "Получить с телефона",
+	"Scan QR with your phone": "Отсканируйте QR телефоном",
+	"Scan the QR code with your phone, then paste a share link on the opened page.": "Отсканируйте QR-код телефоном и вставьте share-ссылку на открывшейся странице.",
+	"Error": "Ошибка"
 }

@@ -184,6 +184,7 @@ const App = (props) => {
 					onPingAll={handlePingAll}
 				/>
 				<AddServerPanel
+					controlHost={controlHost}
 					onSave={handleSaveServer}
 					onImportSubscription={handleImportSubscription}
 					onCancel={() => setIndex(PANEL.MAIN)}
