@@ -1,0 +1,9 @@
+{
+  "id": "com.example.v2rayapp.service",
+  "description": "Native xray-core tunnel manager for V2RayApp",
+  "executable": "tunnel-service/tunnel-service-arm64",
+  "env": {
+    "TUNNEL_LISTEN": ":18787",
+    "TUNNEL_CONFIG_DIR": "/var/lib/webosbrew/v2rayapp-tunnel"
+  }
+}

@@ -15,14 +15,17 @@ import css from './App.module.less';
 const PANEL = { MAIN: 0, ADD_SERVER: 1, SETTINGS: 2 };
 const POLL_INTERVAL_MS = 5000;
 
+const LOCAL_HOST = 'http://127.0.0.1:18787';
+
 const App = (props) => {
 	const { updateLocale, ...rest } = props;
 	const [index, setIndex] = useState(PANEL.MAIN);
 	const [servers, setServers] = useState(() => serverStore.getServers());
 	const [activeServerId, setActiveServerIdState] = useState(() => serverStore.getActiveServerId());
-	const [controlHost, setControlHostState] = useState(() => serverStore.getControlHost());
+	const [controlHost, setControlHostState] = useState(() => serverStore.getEffectiveControlHost());
 	const [controlToken, setControlTokenState] = useState(() => serverStore.getControlToken());
 	const [autoConnect, setAutoConnectState] = useState(() => serverStore.getAutoConnect());
+	const [tunnelMode, setTunnelModeState] = useState(() => serverStore.getTunnelMode());
 	const [status, setStatus] = useState('disconnected');
 	const [statusDetail, setStatusDetail] = useState($L('Control node not configured'));
 	const [pings, setPings] = useState({});
@@ -157,11 +160,13 @@ const App = (props) => {
 		});
 	}, [controlHost, controlToken, servers]);
 
-	const handleSaveSettings = useCallback((host, token, autoConnectValue) => {
+	const handleSaveSettings = useCallback((mode, host, token, autoConnectValue) => {
+		serverStore.setTunnelMode(mode);
 		serverStore.setControlHost(host);
 		serverStore.setControlToken(token);
 		serverStore.setAutoConnect(autoConnectValue);
-		setControlHostState(host);
+		setTunnelModeState(mode);
+		setControlHostState(host || (mode === 'local' ? LOCAL_HOST : ''));
 		setControlTokenState(token);
 		setAutoConnectState(autoConnectValue);
 		setIndex(PANEL.MAIN);
@@ -176,6 +181,7 @@ const App = (props) => {
 					status={status}
 					statusDetail={statusDetail}
 					pings={pings}
+					tunnelMode={tunnelMode}
 					onToggleConnection={handleToggleConnection}
 					onSelectServer={handleSelectServer}
 					onRemoveServer={handleRemoveServer}
@@ -193,6 +199,7 @@ const App = (props) => {
 					initialHost={controlHost}
 					initialToken={controlToken}
 					initialAutoConnect={autoConnect}
+					initialTunnelMode={tunnelMode}
 					onSave={handleSaveSettings}
 					onCancel={() => setIndex(PANEL.MAIN)}
 					updateLocale={updateLocale}

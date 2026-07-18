@@ -45,5 +45,11 @@
 	"Receive from phone": "Получить с телефона",
 	"Scan QR with your phone": "Отсканируйте QR телефоном",
 	"Scan the QR code with your phone, then paste a share link on the opened page.": "Отсканируйте QR-код телефоном и вставьте share-ссылку на открывшейся странице.",
-	"Error": "Ошибка"
+	"Error": "Ошибка",
+	"Tunnel mode": "Режим туннеля",
+	"Local (built-in)": "Локальный (встроенный)",
+	"Remote (external)": "Удалённый (внешний узел)",
+	"LOCAL": "ЛОКАЛЬНЫЙ",
+	"REMOTE": "УДАЛЁННЫЙ",
+	"Using built-in native tunnel service on this TV. The SOCKS5 proxy is available on 127.0.0.1:10808.": "Используется встроенный туннельный сервис на этом TV. SOCKS5-прокси доступен на 127.0.0.1:10808."
 }

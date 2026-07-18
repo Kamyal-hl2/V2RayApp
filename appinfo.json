@@ -16,5 +16,8 @@
   "disableBackHistoryAPI": true,
   "requiredPermissions": [
     "network.data.tv.connectivity"
+  ],
+  "services": [
+    "com.example.v2rayapp.service"
   ]
 }

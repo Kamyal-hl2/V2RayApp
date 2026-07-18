@@ -45,5 +45,11 @@
 	"Receive from phone": "Receive from phone",
 	"Scan QR with your phone": "Scan QR with your phone",
 	"Scan the QR code with your phone, then paste a share link on the opened page.": "Scan the QR code with your phone, then paste a share link on the opened page.",
-	"Error": "Error"
+	"Error": "Error",
+	"Tunnel mode": "Tunnel mode",
+	"Local (built-in)": "Local (built-in)",
+	"Remote (external)": "Remote (external)",
+	"LOCAL": "LOCAL",
+	"REMOTE": "REMOTE",
+	"Using built-in native tunnel service on this TV. The SOCKS5 proxy is available on 127.0.0.1:10808.": "Using built-in native tunnel service on this TV. The SOCKS5 proxy is available on 127.0.0.1:10808."
 }

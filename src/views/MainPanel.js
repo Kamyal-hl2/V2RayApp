@@ -18,6 +18,7 @@ const MainPanel = ({
 	status,
 	statusDetail,
 	pings,
+	tunnelMode,
 	onToggleConnection,
 	onSelectServer,
 	onRemoveServer,
@@ -34,8 +35,13 @@ const MainPanel = ({
 		<Panel {...rest}>
 			<div className={css.headerArea}>
 				<div className={css.appTitle}>V2RayApp</div>
-				<div className={css.settingsBtn} onClick={onOpenSettings} role="button" tabIndex={0}>
-					{$L('Settings')}
+				<div className={css.toolbar}>
+					<div className={css.modeBadge}>
+						{tunnelMode === 'local' ? $L('LOCAL') : $L('REMOTE')}
+					</div>
+					<div className={css.settingsBtn} onClick={onOpenSettings} role="button" tabIndex={0}>
+						{$L('Settings')}
+					</div>
 				</div>
 			</div>
 
@@ -112,13 +118,15 @@ MainPanel.propTypes = {
 	pings: PropTypes.object,
 	servers: PropTypes.array,
 	status: PropTypes.oneOf(['connected', 'connecting', 'disconnected', 'error']),
-	statusDetail: PropTypes.string
+	statusDetail: PropTypes.string,
+	tunnelMode: PropTypes.string
 };
 
 MainPanel.defaultProps = {
 	pings: {},
 	servers: [],
-	status: 'disconnected'
+	status: 'disconnected',
+	tunnelMode: 'remote'
 };
 
 export default MainPanel;

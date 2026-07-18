@@ -8,6 +8,7 @@ const STORAGE_KEY = 'v2rayapp.servers';
 const ACTIVE_SERVER_KEY = 'v2rayapp.activeServerId';
 const REMOTE_HOST_KEY = 'v2rayapp.controlHost';
 const REMOTE_TOKEN_KEY = 'v2rayapp.controlToken';
+const TUNNEL_MODE_KEY = 'v2rayapp.tunnelMode'; // 'local' | 'remote'
 
 function readList() {
 	try {
@@ -88,4 +89,22 @@ export function getAutoConnect() {
 
 export function setAutoConnect(value) {
 	window.localStorage.setItem(AUTO_CONNECT_KEY, value ? 'true' : 'false');
+}
+
+const LOCAL_HOST = 'http://127.0.0.1:18787';
+
+export function getTunnelMode() {
+	return window.localStorage.getItem(TUNNEL_MODE_KEY) || 'remote';
+}
+
+export function setTunnelMode(mode) {
+	window.localStorage.setItem(TUNNEL_MODE_KEY, mode);
+}
+
+// Returns the effective control host based on tunnel mode
+export function getEffectiveControlHost() {
+	if (getTunnelMode() === 'local') {
+		return LOCAL_HOST;
+	}
+	return getControlHost();
 }

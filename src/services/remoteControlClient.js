@@ -1,10 +1,8 @@
 // services/remoteControlClient.js
 //
-// TV-приложение НЕ поднимает туннель само (webOS не даёт стороннему
-// приложению доступа к системному сетевому стеку/TUN). Реальный движок
-// xray-core крутится на внешнем узле — роутере, mini-PC или VPS в локальной
-// сети (см. control-node/). Это приложение — пульт: по HTTP просит этот узел
-// подключиться к выбранному серверу/отключиться/отдать статус.
+// HTTP-клиент к xray-core менеджеру. Работает в двух режимах:
+// - remote: внешний control-node с Bearer-авторизацией
+// - local: нативный tunnel-service на localhost (без токена)
 
 const DEFAULT_TIMEOUT_MS = 6000;
 
@@ -16,13 +14,17 @@ function withTimeout(promise, ms) {
 	return Promise.race([promise, timeout]).finally(() => clearTimeout(timeoutId));
 }
 
+function isLocalHost(host) {
+	return host && (host.startsWith('http://127.0.0.1') || host.startsWith('http://localhost'));
+}
+
 async function request(host, token, path, options = {}) {
 	if (!host) {
 		throw new Error('control-host-not-set');
 	}
 	const url = host.replace(/\/$/, '') + path;
 	const headers = { 'Content-Type': 'application/json' };
-	if (token) headers.Authorization = `Bearer ${token}`;
+	if (token && !isLocalHost(host)) headers.Authorization = `Bearer ${token}`;
 
 	const res = await withTimeout(
 		fetch(url, { headers, ...options }),
