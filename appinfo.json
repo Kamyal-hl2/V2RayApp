@@ -1,0 +1,20 @@
+{
+  "id": "com.example.v2rayapp",
+  "version": "0.1.0",
+  "vendor": "Example",
+  "type": "web",
+  "main": "index.html",
+  "title": "V2RayApp",
+  "icon": "icon.png",
+  "largeIcon": "icon.png",
+  "bgImage": "",
+  "bgColor": "black",
+  "splashBackground": "splash.png",
+  "uiRevision": "2",
+  "resolution": "1920x1080",
+  "iconColor": "#0f1113",
+  "disableBackHistoryAPI": true,
+  "requiredPermissions": [
+    "network.data.tv.connectivity"
+  ]
+}

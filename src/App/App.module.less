@@ -1,0 +1,382 @@
+@bg: #0d1117;
+@surface: #161b22;
+@surface-hover: #1c2128;
+@text: #e6edf3;
+@text-muted: #8b949e;
+@divider: #30363d;
+@accent: #4a9eff;
+@green: #3fb950;
+@error: #d8483e;
+
+.app {
+	background: @bg;
+	color: @text;
+	height: 100%;
+	font-family: inherit;
+}
+
+.mono {
+	font-family: 'Courier New', Consolas, monospace;
+	letter-spacing: 0.02em;
+}
+
+.panel {
+	background: @bg;
+}
+
+.headerArea {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 24px 48px 0;
+}
+
+.appTitle {
+	font-size: 28px;
+	font-weight: 600;
+	color: @text;
+}
+
+.settingsBtn {
+	font-size: 18px;
+	color: @text-muted;
+	background: none;
+	border: 1px solid @divider;
+	padding: 8px 20px;
+	cursor: pointer;
+}
+
+.settingsBtn:hover {
+	border-color: @accent;
+	color: @accent;
+}
+
+// ---- Connection card (v2RayTun style) ----
+
+.connectCard {
+	background: @surface;
+	margin: 20px 48px;
+	padding: 32px 36px;
+	border: 1px solid @divider;
+}
+
+.connectHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.serverLabel {
+	font-size: 22px;
+	color: @text-muted;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.serverName {
+	font-size: 30px;
+	font-weight: 500;
+	margin-top: 4px;
+}
+
+.actionRow {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-top: 20px;
+}
+
+// ---- Connect button (v2RayTun style: blue when ready, green when connected) ----
+
+.connectBtn {
+	background: @accent;
+	color: #fff;
+	border: none;
+	padding: 14px 48px;
+	font-size: 22px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.connectBtn:hover {
+	filter: brightness(1.15);
+}
+
+.connectBtn.connected {
+	background: @green;
+}
+
+.connectBtn.connecting {
+	background: @text-muted;
+	opacity: 0.7;
+}
+
+.connectBtn.errorState {
+	background: @error;
+}
+
+.statusText {
+	font-size: 18px;
+	color: @text-muted;
+}
+
+.statusTextConnected {
+	color: @green;
+}
+
+.statusTextError {
+	color: @error;
+}
+
+// ---- Server list ----
+
+.serverSection {
+	margin: 0 48px;
+}
+
+.sectionHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.sectionLabel {
+	font-size: 16px;
+	color: @text-muted;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+.toolbar {
+	display: flex;
+	gap: 10px;
+}
+
+.toolBtn {
+	background: none;
+	border: 1px solid @divider;
+	color: @text-muted;
+	font-size: 16px;
+	padding: 6px 16px;
+	cursor: pointer;
+}
+
+.toolBtn:hover {
+	border-color: @accent;
+	color: @accent;
+}
+
+// ---- Server item (card style) ----
+
+.serverItem {
+	background: @surface;
+	border: 1px solid @divider;
+	padding: 18px 24px;
+	margin-bottom: 6px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.serverItem:hover {
+	background: @surface-hover;
+	border-color: @accent;
+}
+
+.serverItemActive {
+	border-color: @accent;
+}
+
+.serverInfo {
+	flex: 1;
+}
+
+.serverNameText {
+	font-size: 24px;
+	font-weight: 500;
+}
+
+.serverMeta {
+	font-size: 16px;
+	color: @text-muted;
+	margin-top: 4px;
+}
+
+.serverActions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.pingBadge {
+	font-size: 16px;
+	color: @text-muted;
+	white-space: nowrap;
+}
+
+.pingGood {
+	color: @green;
+}
+
+.pingBad {
+	color: @error;
+}
+
+.deleteBtn {
+	background: none;
+	border: 1px solid @divider;
+	color: @text-muted;
+	font-size: 14px;
+	padding: 4px 12px;
+	cursor: pointer;
+}
+
+.deleteBtn:hover {
+	border-color: @error;
+	color: @error;
+}
+
+.emptyState {
+	color: @text-muted;
+	padding: 32px 0;
+	line-height: 1.6;
+	font-size: 18px;
+}
+
+// ---- Forms (AddServer / Settings) ----
+
+.formArea {
+	margin: 8px 48px 0;
+	max-width: 900px;
+}
+
+.hint {
+	color: @text-muted;
+	font-size: 18px;
+	line-height: 1.5;
+}
+
+.field {
+	margin-top: 24px;
+}
+
+.fieldLabel {
+	font-size: 14px;
+	color: @text-muted;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	margin-bottom: 8px;
+}
+
+.errorText {
+	color: @error;
+	font-size: 16px;
+	margin-top: 10px;
+}
+
+.actionsRow {
+	margin-top: 32px;
+	display: flex;
+	gap: 12px;
+}
+
+.subscriptionRow {
+	margin-top: 40px;
+	padding-top: 28px;
+	border-top: 1px solid @divider;
+}
+
+// ---- Locale toggle ----
+
+.localeRow {
+	margin-top: 32px;
+	padding-top: 24px;
+	border-top: 1px solid @divider;
+}
+
+.localeBtns {
+	display: flex;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.localeBtn {
+	background: none;
+	border: 1px solid @divider;
+	color: @text-muted;
+	font-size: 16px;
+	padding: 8px 20px;
+	cursor: pointer;
+}
+
+.localeBtn:hover {
+	border-color: @accent;
+	color: @accent;
+}
+
+.localeBtnActive {
+	border-color: @accent;
+	color: @accent;
+	background: fade(@accent, 10%);
+}
+
+.toggleRow {
+	composes: field;
+}
+
+.toggleBtn {
+	composes: toolBtn;
+}
+
+.toggleBtnActive {
+	border-color: @accent;
+	color: @accent;
+}
+
+// ---- StatusBadge (legacy) ----
+
+.statusLine {
+	display: flex;
+	align-items: center;
+	padding: 0 48px 20px;
+	color: @text-muted;
+}
+
+.statusLabel {
+	font-size: 18px;
+}
+
+.statusDetail {
+	font-family: 'Courier New', Consolas, monospace;
+	color: @text-muted;
+	font-size: 16px;
+	margin-left: 12px;
+}
+
+.dot {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	margin-right: 10px;
+	border: 1px solid @text-muted;
+	background: transparent;
+}
+
+.dot.connected {
+	background: @green;
+	border-color: @green;
+}
+
+.dot.connecting {
+	background: transparent;
+	border-color: @text;
+}
+
+.dot.errorState {
+	background: @error;
+	border-color: @error;
+}
