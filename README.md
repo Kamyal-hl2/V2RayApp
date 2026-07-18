@@ -28,14 +28,9 @@ cd control-node
 cp .env.example .env      # заполнить XRAY_BIN_PATH и CONTROL_TOKEN
 npm install
 npm start
-
-# 2. TV-приложение — собрать и поставить на телевизор
-cd ..
-npm install
-npm run pack
-ares-package dist/
-ares-install ./com.example.v2rayapp_0.1.0_all.ipk --device <имя-tv>
 ```
+
+# 2. TV-приложение — установить на телевизор (см. раздел «Установка на TV» ниже)
 
 В приложении на TV: Настройки → указать адрес узла (`http://<IP>:8787`) и
 тот же `CONTROL_TOKEN`, что в `.env` узла. Добавить сервер по share-ссылке →
@@ -103,14 +98,51 @@ V2RayApp/
 - QR-сканирование ссылок не реализовано — у большинства TV нет камеры.
 - `xray-core` бинарник не входит в архив — качается отдельно под вашу архитектуру.
 
-## Сборка TV-приложения
-Нужны `@enact/cli` и webOS `ares-cli` — устанавливаются локально (здесь
-недоступны из-за отсутствия сети в этом окружении):
+## Установка на TV
+
+### Способ 1: Homebrew Channel (HBC) — рекомендуется
+
+Требуется [root-доступ](https://www.webosbrew.org/rooting/) и установленный
+[Homebrew Channel](https://repo.webosbrew.org/apps/org.webosbrew.hbchannel).
+
+1. **Соберите IPK** (на ПК с Node.js):
+   ```bash
+   npm install
+   npm run pack            # → dist/
+   ares-package dist/      # → .ipk файл
+   ```
+2. Выложите `.ipk` на GitHub Releases или любой хостинг.
+3. На TV откройте **Homebrew Channel → Install → Install from URL**,
+   вставьте прямую ссылку на IPK и нажмите Install.
+
+Либо установите через SSH напрямую:
+```bash
+curl -L https://github.com/Kamyal-hl2/V2RayApp/releases/download/v0.1.0/com.example.v2rayapp_0.1.0_all.ipk -o /tmp/app.ipk
+luna-send-pub -i 'luna://com.webos.appInstallService/dev/install' \
+  '{"id":"com.example.v2rayapp","ipkUrl":"/tmp/app.ipk","subscribe":true}'
+```
+
+### Способ 2: Dev Mode (без root)
+
+Нужен ПК с установленными `@enact/cli` и `ares-cli`:
 
 ```bash
 npm install
-npm run pack          # dist/
-ares-package dist/
+npm run pack              # dist/
+ares-package dist/        # → com.example.v2rayapp_0.1.0_all.ipk
 ares-install ./com.example.v2rayapp_0.1.0_all.ipk --device <имя-tv>
-npm run serve         # разработка / webOS TV Simulator
+```
+
+### Способ 3: Dev Manager (Desktop)
+
+Скачайте [Dev Manager](https://github.com/webosbrew/dev-manager-desktop)
+— кроссплатформенное приложение для установки IPK через Wi-Fi (не требует
+CLI). Подключитесь к TV, перетащите `.ipk` в окно Dev Manager.
+
+---
+
+## Разработка
+
+```bash
+npm run serve   # webOS TV Simulator / эмулятор
 ```
